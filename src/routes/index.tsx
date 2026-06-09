@@ -17,10 +17,7 @@ import { AdminBar } from "@/components/AdminBar";
 import { StrategyCallDialog } from "@/components/StrategyCallDialog";
 import { VisitorGate } from "@/components/VisitorGate";
 import { CaseStudiesIndustriesFAQ } from "@/components/CaseStudiesIndustriesFAQ";
-import { AuthAccessWatcher } from "@/components/AuthAccessWatcher";
 import { onStrategyCall } from "@/lib/dialogBus";
-import { SiteContentProvider } from "@/lib/siteContent";
-import { useAdmin } from "@/lib/useAdmin";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -46,13 +43,9 @@ export const Route = createFileRoute("/")({
 function Index() {
   const [callOpen, setCallOpen] = useState(false);
   useEffect(() => onStrategyCall(() => setCallOpen(true)), []);
-  // Activates admin mode automatically when a verified admin signs in
-  useAdmin();
-
   return (
-    <SiteContentProvider>
+    <>
       <Loader />
-      <AuthAccessWatcher />
       <CustomCursor />
       <Navbar />
       <main>
@@ -71,6 +64,6 @@ function Index() {
       <AdminBar />
       <VisitorGate />
       <StrategyCallDialog open={callOpen} onClose={() => setCallOpen(false)} />
-    </SiteContentProvider>
+    </>
   );
 }

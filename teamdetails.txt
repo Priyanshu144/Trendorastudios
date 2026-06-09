@@ -1,5 +1,8 @@
-('Priyanshu Singhal', 'Founder + Lead Videographer', 'Client acquisition, strategy, and directing on-site shoots.', https://www.instagram.com/built.by.priyanshu/, singhalpriyanshu144@gmail.com)
-('Pranjali Agrawal', 'Analyst', 'Analysing insights, tracking clients and pacing, and adding trending audio/captions.', https://www.instagram.com/pranjali._.agrawal/,gunnuuu1505@gmail.com ),
-('Divyansh Pareek', 'Scriptwriter / Concept Creator', 'Writing hooks, research, and planning the shoot storyboard.', https://www.instagram.com/divyansh.pareek08/, divyanshparik08@gmail.com),
-('Lakshaya Agarwal', 'Graphic Designer / Thumbnail Specialist', 'Designing cover frames, static carousel posts, and basic branding.', https://www.instagram.com/lakshya_tilli/, lakshaya.agarwal2004@gmail.com),
-('Nakul Sharma', 'Account Manager / Ad Specialist', 'Community engagement, posting scheduling, and running Meta/YouTube ads.', https://www.instagram.com/nakul_sharma258/, sharnak825@gmail.com);
+Public team profile notes only. Private emails and phone numbers belong in Supabase team_access,
+not in the repository.
+
+Priyanshu Singhal - Founder + Lead Videographer
+Pranjali Agrawal - Analyst
+Divyansh Pareek - Scriptwriter / Concept Creator
+Lakshaya Agarwal - Graphic Designer / Thumbnail Specialist
+Nakul Sharma - Account Manager / Ad Specialist

@@ -1,13 +1,15 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Instagram, Mail, Users } from "lucide-react";
+import { Instagram, Users } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAdminMode } from "@/lib/adminMode";
 import { EditableText } from "./EditableText";
 import { EditableImage } from "./EditableImage";
 import type { Database } from "@/integrations/supabase/types";
 
-type Member = Database["public"]["Tables"]["team_members"]["Row"];
+type Member = Database["public"]["Views"]["team_public_profiles"]["Row"] & {
+  email: string | null;
+};
 type EditableMemberField = "name" | "role" | "description" | "instagram" | "email";
 
 export function Council() {
@@ -15,12 +17,20 @@ export function Council() {
   const admin = useAdminMode();
 
   useEffect(() => {
+    if (admin) {
+      supabase
+        .from("team_members")
+        .select("*")
+        .order("sort_order", { ascending: true })
+        .then(({ data }) => setMembers(data || []));
+      return;
+    }
     supabase
-      .from("team_members")
+      .from("team_public_profiles")
       .select("*")
       .order("sort_order", { ascending: true })
-      .then(({ data }) => setMembers(data || []));
-  }, []);
+      .then(({ data }) => setMembers((data || []).map((member) => ({ ...member, email: null }))));
+  }, [admin]);
 
   const updateField = async (id: string, field: EditableMemberField, value: string) => {
     const current = members.find((m) => m.id === id);
@@ -151,23 +161,13 @@ export function Council() {
                       </a>
                     )
                   )}
-                  {admin ? (
+                  {admin && (
                     <input
                       defaultValue={m.email || ""}
                       placeholder="Email"
                       onBlur={(e) => updateField(m.id, "email", e.target.value)}
                       className="flex-1 bg-transparent text-[10px] outline-none ring-1 ring-accent/30 rounded px-1 py-0.5"
                     />
-                  ) : (
-                    m.email && (
-                      <a
-                        href={`mailto:${m.email}`}
-                        aria-label="Email"
-                        className="transition-colors hover:text-accent"
-                      >
-                        <Mail size={14} />
-                      </a>
-                    )
                   )}
                 </div>
               </div>

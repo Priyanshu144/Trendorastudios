@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X, Lock, Loader2, ShieldCheck, Users } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import {
-  ensureProfile,
   isOwnerEmail,
   recordLoginEvent,
   TEAM_PORTAL_URL,
@@ -18,15 +17,18 @@ export function TeamLoginGate({ open, onClose }: { open: boolean; onClose: () =>
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [notice, setNotice] = useState("");
 
   const close = () => {
     onClose();
     setError("");
+    setNotice("");
   };
 
   const handleEmail = async (e: FormEvent) => {
     e.preventDefault();
     setError("");
+    setNotice("");
     setLoading(true);
     try {
       const normalized = email.trim().toLowerCase();
@@ -42,20 +44,17 @@ export function TeamLoginGate({ open, onClose }: { open: boolean; onClose: () =>
         return;
       }
 
-      const { data, error } = await supabase.auth.signInWithPassword({
+      const { error } = await supabase.auth.signInWithOtp({
         email: normalized,
-        password,
+        options: { emailRedirectTo: `${window.location.origin}/admin` },
       });
       if (error) throw error;
-      if (data.user) await ensureProfile(data.user);
       await recordLoginEvent({
         email: normalized,
-        userId: data.user?.id,
         accessType,
         success: true,
       });
-      close();
-      window.location.href = "/admin";
+      setNotice("Secure admin link sent. Open it from your owner email.");
     } catch (error: unknown) {
       const message = getErrorMessage(error, "Authentication failed");
       await recordLoginEvent({
@@ -72,6 +71,7 @@ export function TeamLoginGate({ open, onClose }: { open: boolean; onClose: () =>
 
   const handleGoogle = async () => {
     setError("");
+    setNotice("");
     setLoading(true);
     try {
       if (!accessType) throw new Error("Choose Admin Login or Team Login first.");
@@ -218,12 +218,21 @@ export function TeamLoginGate({ open, onClose }: { open: boolean; onClose: () =>
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  required
-                  minLength={accessType === "team" ? 7 : 6}
+                  required={accessType === "team"}
+                  disabled={accessType === "admin"}
+                  minLength={7}
                   className="w-full rounded-xl border border-foreground/15 bg-background/60 px-4 py-3 text-sm outline-none transition-all focus:border-accent focus:ring-2 focus:ring-accent/20"
-                  placeholder="••••••••"
+                  placeholder={
+                    accessType === "admin" ? "Not needed for secure email link" : "Contact number"
+                  }
                 />
               </div>
+
+              {notice && (
+                <p className="rounded-lg bg-accent/10 px-3 py-2 text-xs text-foreground">
+                  {notice}
+                </p>
+              )}
 
               {error && (
                 <p className="rounded-lg bg-destructive/10 px-3 py-2 text-xs text-destructive">
@@ -237,14 +246,14 @@ export function TeamLoginGate({ open, onClose }: { open: boolean; onClose: () =>
                 className="mt-1 inline-flex w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 py-3 text-sm text-background transition-all hover:bg-accent hover:shadow-glow disabled:opacity-60"
               >
                 {loading && <Loader2 className="animate-spin" size={14} />}
-                Sign In
+                {accessType === "admin" ? "Email Secure Admin Link" : "Sign In"}
               </button>
             </form>
 
             <p className="mt-4 text-center text-[10px] uppercase tracking-widest text-foreground/40">
               {accessType === "team"
                 ? "For team login, enter your registered contact number as the password."
-                : "Team accounts are read-only. Edit Mode is owner-only."}
+                : "Admin access works through your owner Google account or secure email link."}
             </p>
           </motion.div>
         </motion.div>

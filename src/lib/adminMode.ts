@@ -1,20 +1,19 @@
 import { useEffect, useState } from "react";
 
-const KEY = "trendora_admin_mode";
+let adminMode = false;
 
 export function enableAdminMode() {
-  sessionStorage.setItem(KEY, "1");
+  adminMode = true;
   window.dispatchEvent(new Event("trendora-admin-change"));
 }
 
 export function disableAdminMode() {
-  sessionStorage.removeItem(KEY);
+  adminMode = false;
   window.dispatchEvent(new Event("trendora-admin-change"));
 }
 
 export function isAdminMode() {
-  if (typeof window === "undefined") return false;
-  return sessionStorage.getItem(KEY) === "1";
+  return adminMode;
 }
 
 export function useAdminMode() {

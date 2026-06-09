@@ -8,6 +8,9 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 import { Toaster } from "@/components/ui/sonner";
+import { SiteContentProvider } from "@/lib/siteContent";
+import { AuthAccessWatcher } from "@/components/AuthAccessWatcher";
+import { useAdmin } from "@/lib/useAdmin";
 
 import appCss from "../styles.css?url";
 
@@ -135,11 +138,15 @@ function RootShell({ children }: { children: React.ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  useAdmin();
 
   return (
     <QueryClientProvider client={queryClient}>
-      <Outlet />
-      <Toaster position="top-center" richColors closeButton />
+      <SiteContentProvider>
+        <AuthAccessWatcher />
+        <Outlet />
+        <Toaster position="top-center" richColors closeButton />
+      </SiteContentProvider>
     </QueryClientProvider>
   );
 }

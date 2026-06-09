@@ -364,21 +364,25 @@ export type Database = {
       };
     };
     Views: {
-      [_ in never]: never;
+      team_public_profiles: {
+        Row: {
+          description: string | null;
+          id: string;
+          instagram: string | null;
+          name: string;
+          photo_url: string | null;
+          role: string;
+          slug: string;
+          sort_order: number;
+        };
+        Relationships: [];
+      };
     };
     Functions: {
       verify_team_contact_login: {
         Args: { _contact: string; _email: string };
         Returns: boolean;
       };
-      has_role: {
-        Args: {
-          _role: Database["public"]["Enums"]["app_role"];
-          _user_id: string;
-        };
-        Returns: boolean;
-      };
-      is_admin: { Args: { _uid: string }; Returns: boolean };
     };
     Enums: {
       app_role: "admin" | "team" | "visitor";

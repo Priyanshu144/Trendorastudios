@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { EditableImage } from "./EditableImage";
 import { useSiteContent } from "@/lib/siteContent";
+import { useAdminMode } from "@/lib/adminMode";
 
 interface Props {
   size?: number;
@@ -94,6 +95,7 @@ export function TrendoraMark({ size = 56, animated = true }: Props) {
 
 export function TrendoraLogo({ animated = true }: { animated?: boolean }) {
   const { get } = useSiteContent();
+  const admin = useAdminMode();
   const customLogo = get("brand.logo", "");
   return (
     <div className="flex items-center gap-3">
@@ -103,20 +105,17 @@ export function TrendoraLogo({ animated = true }: { animated?: boolean }) {
           folder="brand"
           fallbackSrc={customLogo}
           alt="Trendora Studios logo"
-          className="h-10 w-10 overflow-hidden rounded-full bg-background"
+          className="h-10 w-auto min-w-10 overflow-hidden"
         />
-      ) : (
-        <div className="relative h-10 w-10">
-          <TrendoraMark size={36} animated={animated} />
-          <EditableImage
-            id="brand.logo"
-            folder="brand"
-            fallbackSrc="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
-            alt="Upload logo"
-            className="absolute inset-0"
-          />
-        </div>
-      )}
+      ) : admin ? (
+        <EditableImage
+          id="brand.logo"
+          folder="brand"
+          fallbackSrc="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+          alt="Upload Trendora logo"
+          className="h-10 w-10 overflow-hidden"
+        />
+      ) : null}
       <div className="flex flex-col leading-none">
         <span className="font-display text-lg tracking-wide text-foreground">Trendora</span>
         <span className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">

@@ -16,12 +16,12 @@ export function useAdmin() {
         disableAdminMode();
         return;
       }
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from("admins")
         .select("user_id")
         .eq("user_id", uid)
         .maybeSingle();
-      const ok = !!data;
+      const ok = !error && !!data;
       setIsAdmin(ok);
       if (ok) enableAdminMode();
       else disableAdminMode();

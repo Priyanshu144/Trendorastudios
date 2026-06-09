@@ -1,7 +1,6 @@
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Play } from "lucide-react";
-import { TrendoraMark } from "./TrendoraLogo";
 import { EditableText } from "./EditableText";
 import { EditableImage } from "./EditableImage";
 import { openStrategyCall } from "@/lib/dialogBus";
@@ -45,17 +44,6 @@ export function Hero() {
       ref={ref}
       className="relative grain min-h-screen overflow-hidden gradient-cinematic"
     >
-      {/* Aesthetic giant logo watermark */}
-      <motion.div
-        aria-hidden
-        initial={{ opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 0.07, scale: 1 }}
-        transition={{ duration: 2, ease: [0.22, 1, 0.36, 1] }}
-        className="pointer-events-none absolute inset-0 flex items-center justify-center"
-      >
-        <TrendoraMark size={520} animated={false} />
-      </motion.div>
-
       {/* Floating particles */}
       <div className="pointer-events-none absolute inset-0">
         {Array.from({ length: 18 }).map((_, i) => (
@@ -102,7 +90,6 @@ export function Hero() {
             transition={{ delay: 0.2, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             className="mb-6 inline-flex max-w-full items-center gap-3 rounded-full border border-accent/30 bg-cream/60 px-4 py-2 backdrop-blur-sm"
           >
-            <TrendoraMark size={22} animated />
             <EditableText
               id="hero.eyebrow"
               className="truncate text-[10px] uppercase tracking-[0.25em] text-muted-foreground sm:text-xs"

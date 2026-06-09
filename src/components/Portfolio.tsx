@@ -31,7 +31,7 @@ function ProjectCard({
   return (
     <article
       onClick={onOpen}
-      className="group snap-card relative h-[66vh] w-[82vw] shrink-0 cursor-pointer overflow-hidden rounded-3xl shadow-elevated sm:w-[58vw] md:h-[70vh] md:w-[55vw] lg:w-[42vw]"
+      className="group snap-card relative h-[64vh] w-[86vw] shrink-0 cursor-pointer overflow-hidden rounded-3xl shadow-elevated sm:w-[58vw] md:h-[70vh] md:w-[55vw] lg:w-[42vw]"
     >
       <EditableImage
         id={`portfolio.${i}.img`}
@@ -129,7 +129,7 @@ function PortfolioMobile() {
   return (
     <section id="portfolio" className="relative bg-foreground py-16 text-background">
       <PortfolioHeader />
-      <div className="snap-row mt-10 flex gap-5 overflow-x-auto px-6 pb-8 [scroll-snap-stop:always]">
+      <div className="snap-row mt-10 flex gap-4 overflow-x-auto px-6 pb-8">
         {projects.map((p, i) => (
           <ProjectCard key={p.title} p={p} i={i} onOpen={() => setSelected(i)} />
         ))}

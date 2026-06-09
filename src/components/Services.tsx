@@ -172,12 +172,12 @@ export function Services() {
                 type="button"
                 onClick={() => setActive(s)}
                 key={s.title}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, x: i % 2 === 0 ? -28 : 28, y: 24, scale: 0.96 }}
+                whileInView={{ opacity: 1, x: 0, y: -4, scale: 1 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.7, delay: (i % 4) * 0.08, ease: [0.22, 1, 0.36, 1] }}
                 whileHover={{ y: -6 }}
-                className="group relative overflow-hidden rounded-2xl border border-border bg-card p-7 text-left transition-all duration-500 hover:shadow-elevated"
+                className="group relative overflow-hidden rounded-2xl border border-border bg-card p-7 text-left shadow-soft transition-all duration-500 hover:border-accent/50 hover:shadow-elevated"
                 data-cursor="hover"
               >
                 <div

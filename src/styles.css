@@ -203,7 +203,9 @@
 
   /* Native horizontal snap carousel (mobile portfolio) */
   .snap-row {
-    scroll-snap-type: x mandatory;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 1.5rem;
+    overscroll-behavior-inline: contain;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
   }
@@ -211,7 +213,7 @@
     display: none;
   }
   .snap-card {
-    scroll-snap-align: center;
+    scroll-snap-align: start;
   }
 
   /* In-view glow used for service cards on mobile scroll */

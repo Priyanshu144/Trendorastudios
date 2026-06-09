@@ -6,14 +6,14 @@ import { Menu, X } from "lucide-react";
 import { openStrategyCall } from "@/lib/dialogBus";
 
 const links = [
-  { href: "#about", label: "About" },
-  { href: "#services", label: "Services" },
-  { href: "#portfolio", label: "Work" },
+  { href: "/#about", label: "About" },
+  { href: "/#services", label: "Services" },
+  { href: "/#portfolio", label: "Work" },
   { href: "/pricing", label: "Pricing" },
   { href: "/studio", label: "Studio" },
-  { href: "#journey", label: "Journey" },
-  { href: "#process", label: "Process" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#journey", label: "Journey" },
+  { href: "/#process", label: "Process" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 export function Navbar() {
