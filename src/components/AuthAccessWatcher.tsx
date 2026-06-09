@@ -1,7 +1,13 @@
 import { useEffect } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { ensureProfile, getTeamAccess, isOwnerEmail, recordLoginEvent } from "@/lib/authAccess";
+import {
+  ensureProfile,
+  getTeamAccess,
+  isOwnerEmail,
+  recordLoginEvent,
+  TEAM_PORTAL_URL,
+} from "@/lib/authAccess";
 
 const PENDING = "trendora_pending_access";
 
@@ -20,14 +26,24 @@ export function AuthAccessWatcher() {
       if (!user?.email) return;
       const email = user.email.toLowerCase();
       const ok = pending === "admin" ? isOwnerEmail(email) : !!(await getTeamAccess(email));
-      await recordLoginEvent({ email, accessType: pending, success: ok, failureReason: ok ? undefined : "Email not allowed for selected access" });
-      if (ok) {
+      await recordLoginEvent({
+        email,
+        accessType: pending,
+        success: ok,
+        failureReason: ok ? undefined : "Email not allowed for selected access",
+      });
+      if (!ok) {
         await supabase.auth.signOut();
-        toast.error("Access denied", { description: pending === "admin" ? "Admin login is owner-only." : "This Google email is not registered for team access." });
+        toast.error("Access denied", {
+          description:
+            pending === "admin"
+              ? "Admin login is owner-only."
+              : "This Google email is not registered for team access.",
+        });
         return;
       }
       await ensureProfile(user);
-      if (location.pathname !== "/me") location.href = "/me";
+      location.href = pending === "team" ? TEAM_PORTAL_URL : "/admin";
     };
     verify();
   }, []);

@@ -1,8 +1,20 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import type { RealtimePostgresChangesPayload } from "@supabase/supabase-js";
+import type { Database } from "@/integrations/supabase/types";
 
 type Map = Record<string, string>;
+type SiteContentRow = Database["public"]["Tables"]["site_content"]["Row"];
 type Ctx = {
   get: (key: string, fallback: string) => string;
   set: (key: string, value: string) => Promise<void>;
@@ -23,7 +35,7 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
         const { data: rows, error } = await supabase.from("site_content").select("key,value");
         if (error) console.warn("[site_content] load failed:", error.message);
         const m: Map = {};
-        rows?.forEach((r: any) => (m[r.key] = r.value));
+        rows?.forEach((row) => (m[row.key] = row.value));
         cacheRef.current = m;
         setData(m);
       } finally {
@@ -34,12 +46,17 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
     // Realtime: keep all viewers in sync without refresh
     const ch = supabase
       .channel("site_content_changes")
-      .on("postgres_changes", { event: "*", schema: "public", table: "site_content" }, (payload: any) => {
-        const row = payload.new ?? payload.old;
-        if (!row?.key) return;
-        cacheRef.current = { ...cacheRef.current, [row.key]: payload.new?.value ?? "" };
-        setData(cacheRef.current);
-      })
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "site_content" },
+        (payload: RealtimePostgresChangesPayload<SiteContentRow>) => {
+          const row = payload.new ?? payload.old;
+          if (!("key" in row) || typeof row.key !== "string") return;
+          const value = "value" in payload.new ? payload.new.value : "";
+          cacheRef.current = { ...cacheRef.current, [row.key]: value };
+          setData(cacheRef.current);
+        },
+      )
       .subscribe();
     return () => {
       supabase.removeChannel(ch);
@@ -52,7 +69,9 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
       try {
         const v = localStorage.getItem(LS_PREFIX + key);
         if (v !== null) return v;
-      } catch {}
+      } catch {
+        // Local storage is only a fallback cache.
+      }
       return fallback;
     },
     [data],
@@ -66,7 +85,11 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
     // Require auth — anonymous writes will silently land in localStorage only
     const { data: sess } = await supabase.auth.getSession();
     if (!sess.session) {
-      try { localStorage.setItem(LS_PREFIX + key, value); } catch {}
+      try {
+        localStorage.setItem(LS_PREFIX + key, value);
+      } catch {
+        // The toast below explains that the local fallback was unavailable.
+      }
       toast.error("Sign in as admin to publish edits", {
         description: "Your change is visible only in this browser until you sign in.",
       });
@@ -78,7 +101,11 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
       .upsert({ key, value, updated_by: sess.session.user.id }, { onConflict: "key" });
 
     if (error) {
-      try { localStorage.setItem(LS_PREFIX + key, value); } catch {}
+      try {
+        localStorage.setItem(LS_PREFIX + key, value);
+      } catch {
+        // Keep the optimistic value in memory when local storage is unavailable.
+      }
       console.warn("[site_content] save failed:", error.message);
       toast.error("Could not publish edit", {
         description: error.message + " — saved locally as a fallback.",

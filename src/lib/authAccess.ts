@@ -1,6 +1,8 @@
 import { db } from "./supabaseAny";
+import type { UserMetadata } from "@supabase/supabase-js";
 
 export const OWNER_EMAIL = "studiostrendora18@gmail.com";
+export const TEAM_PORTAL_URL = "https://marvellous-nexus-team-sync.base44.app/";
 
 export type AccessKind = "admin" | "team" | "visitor";
 
@@ -36,7 +38,20 @@ export async function getTeamAccess(email?: string | null) {
   return data;
 }
 
-export async function ensureProfile(user: { id: string; email?: string | null; user_metadata?: any }) {
+export async function verifyTeamContact(email: string, contact: string) {
+  const { data, error } = await db.rpc("verify_team_contact_login", {
+    _email: email.trim().toLowerCase(),
+    _contact: contact.trim(),
+  });
+  if (error) throw error;
+  return data === true;
+}
+
+export async function ensureProfile(user: {
+  id: string;
+  email?: string | null;
+  user_metadata?: UserMetadata;
+}) {
   await db.from("profiles").upsert(
     {
       user_id: user.id,

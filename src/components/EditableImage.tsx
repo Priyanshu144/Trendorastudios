@@ -3,10 +3,11 @@ import { Upload, Loader2 } from "lucide-react";
 import { useAdminMode } from "@/lib/adminMode";
 import { useSiteContent } from "@/lib/siteContent";
 import { supabase } from "@/integrations/supabase/client";
+import { getErrorMessage } from "@/lib/errors";
 
 type Props = {
-  id: string;                  // storage key in site_content (saves the URL)
-  fallbackSrc: string;         // shown when nothing uploaded yet
+  id: string; // storage key in site_content (saves the URL)
+  fallbackSrc: string; // shown when nothing uploaded yet
   alt: string;
   className?: string;
   /** Optional folder inside the site-assets bucket (e.g. "team", "hero") */
@@ -32,8 +33,8 @@ export function EditableImage({ id, fallbackSrc, alt, className = "", folder = "
       if (error) throw error;
       const { data: pub } = supabase.storage.from("site-assets").getPublicUrl(path);
       await set(id, pub.publicUrl);
-    } catch (e: any) {
-      alert("Upload failed: " + (e?.message || "unknown error"));
+    } catch (error: unknown) {
+      alert("Upload failed: " + getErrorMessage(error, "unknown error"));
     } finally {
       setBusy(false);
     }

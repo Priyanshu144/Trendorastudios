@@ -74,17 +74,34 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "TRENDORA Studios" },
-      { name: "description", content: "We tell stories - We build brands - We take you to the top" },
+      {
+        name: "description",
+        content: "We tell stories - We build brands - We take you to the top",
+      },
       { name: "author", content: "Lovable" },
       { property: "og:title", content: "TRENDORA Studios" },
-      { property: "og:description", content: "We tell stories - We build brands - We take you to the top" },
+      {
+        property: "og:description",
+        content: "We tell stories - We build brands - We take you to the top",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@Lovable" },
       { name: "twitter:title", content: "TRENDORA Studios" },
-      { name: "twitter:description", content: "We tell stories - We build brands - We take you to the top" },
-      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/3F4NmzmZ7kXVjIyrvNhR18jqwqe2/social-images/social-1778833093054-Animation_Flow_Scene_1_Empt-3.webp" },
-      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/3F4NmzmZ7kXVjIyrvNhR18jqwqe2/social-images/social-1778833093054-Animation_Flow_Scene_1_Empt-3.webp" },
+      {
+        name: "twitter:description",
+        content: "We tell stories - We build brands - We take you to the top",
+      },
+      {
+        property: "og:image",
+        content:
+          "https://storage.googleapis.com/gpt-engineer-file-uploads/3F4NmzmZ7kXVjIyrvNhR18jqwqe2/social-images/social-1778833093054-Animation_Flow_Scene_1_Empt-3.webp",
+      },
+      {
+        name: "twitter:image",
+        content:
+          "https://storage.googleapis.com/gpt-engineer-file-uploads/3F4NmzmZ7kXVjIyrvNhR18jqwqe2/social-images/social-1778833093054-Animation_Flow_Scene_1_Empt-3.webp",
+      },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },

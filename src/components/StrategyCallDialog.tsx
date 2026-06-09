@@ -3,16 +3,11 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X, Send, MessageCircle, Loader2, CheckCircle2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { EditableText } from "./EditableText";
+import { getErrorMessage } from "@/lib/errors";
 
 const WHATSAPP_NUMBER = "918619839601"; // +91 86198 39601
 
-export function StrategyCallDialog({
-  open,
-  onClose,
-}: {
-  open: boolean;
-  onClose: () => void;
-}) {
+export function StrategyCallDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -24,8 +19,14 @@ export function StrategyCallDialog({
   const [error, setError] = useState("");
 
   const reset = () => {
-    setName(""); setEmail(""); setPhone(""); setBrand(""); setBudget(""); setMsg("");
-    setSent(false); setError("");
+    setName("");
+    setEmail("");
+    setPhone("");
+    setBrand("");
+    setBudget("");
+    setMsg("");
+    setSent(false);
+    setError("");
   };
 
   const close = () => {
@@ -39,17 +40,22 @@ export function StrategyCallDialog({
     setError("");
     try {
       const { error } = await supabase.from("bookings").insert({
-        name, email, phone, brand, budget, message: msg, source: "strategy-call",
+        name,
+        email,
+        phone,
+        brand,
+        budget,
+        message: msg,
+        source: "strategy-call",
       });
       if (error) throw error;
       setSent(true);
-    } catch (err: any) {
-      setError(err?.message || "Could not submit. Please try WhatsApp.");
+    } catch (error: unknown) {
+      setError(getErrorMessage(error, "Could not submit. Please try WhatsApp."));
     } finally {
       setSending(false);
     }
   };
-
 
   const waText = encodeURIComponent(
     `Hi Trendora Studios — I'd like to book a strategy call.\nName: ${name || "(your name)"}\nBrand: ${brand || "(brand)"}`,
@@ -90,9 +96,14 @@ export function StrategyCallDialog({
             {sent ? (
               <div className="py-10 text-center">
                 <CheckCircle2 className="mx-auto text-accent" size={48} />
-                <h3 className="mt-4 font-display text-2xl"><EditableText id="strategy.sent.title">Request received</EditableText></h3>
+                <h3 className="mt-4 font-display text-2xl">
+                  <EditableText id="strategy.sent.title">Request received</EditableText>
+                </h3>
                 <p className="mx-auto mt-3 max-w-sm text-sm text-muted-foreground">
-                  <EditableText id="strategy.sent.body" multiline>Thanks — your details are with our founding team. We'll reach out within 24 hours. Want to fast-track? Ping us on WhatsApp.</EditableText>
+                  <EditableText id="strategy.sent.body" multiline>
+                    Thanks — your details are with our founding team. We'll reach out within 24
+                    hours. Want to fast-track? Ping us on WhatsApp.
+                  </EditableText>
                 </p>
                 <a
                   href={waHref}
@@ -100,20 +111,24 @@ export function StrategyCallDialog({
                   rel="noreferrer"
                   className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-sm font-medium text-white shadow-glow transition-transform hover:scale-[1.03]"
                 >
-                  <MessageCircle size={16} /> <EditableText id="strategy.sent.whatsapp">Continue on WhatsApp</EditableText>
+                  <MessageCircle size={16} />{" "}
+                  <EditableText id="strategy.sent.whatsapp">Continue on WhatsApp</EditableText>
                 </a>
               </div>
             ) : (
               <>
                 <div className="mb-5">
                   <div className="mb-2 inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-accent">
-                    <span className="h-px w-6 bg-accent" /> <EditableText id="strategy.eyebrow">Limited slots</EditableText>
+                    <span className="h-px w-6 bg-accent" />{" "}
+                    <EditableText id="strategy.eyebrow">Limited slots</EditableText>
                   </div>
                   <h2 className="font-display text-2xl leading-tight tracking-tight sm:text-3xl">
                     <EditableText id="strategy.title">Book a Strategy Call</EditableText>
                   </h2>
                   <p className="mt-2 text-sm text-foreground/60">
-                    <EditableText id="strategy.subtitle" multiline>Tell us about your brand. We respond personally within 24 hours.</EditableText>
+                    <EditableText id="strategy.subtitle" multiline>
+                      Tell us about your brand. We respond personally within 24 hours.
+                    </EditableText>
                   </p>
                 </div>
 
@@ -152,7 +167,9 @@ export function StrategyCallDialog({
                   </div>
 
                   {error && (
-                    <p className="rounded-lg bg-destructive/10 px-3 py-2 text-xs text-destructive">{error}</p>
+                    <p className="rounded-lg bg-destructive/10 px-3 py-2 text-xs text-destructive">
+                      {error}
+                    </p>
                   )}
 
                   <button
@@ -161,7 +178,11 @@ export function StrategyCallDialog({
                     className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 py-3 text-sm text-background transition-all hover:bg-accent hover:shadow-glow disabled:opacity-60"
                   >
                     {sending ? <Loader2 className="animate-spin" size={16} /> : <Send size={15} />}
-                    {sending ? "Sending…" : <EditableText id="strategy.submit">Send Request</EditableText>}
+                    {sending ? (
+                      "Sending…"
+                    ) : (
+                      <EditableText id="strategy.submit">Send Request</EditableText>
+                    )}
                   </button>
                 </form>
 
@@ -176,7 +197,8 @@ export function StrategyCallDialog({
                   rel="noreferrer"
                   className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-sm font-medium text-white shadow-soft transition-transform hover:scale-[1.02]"
                 >
-                  <MessageCircle size={16} /> <EditableText id="strategy.whatsapp">Chat on WhatsApp</EditableText>
+                  <MessageCircle size={16} />{" "}
+                  <EditableText id="strategy.whatsapp">Chat on WhatsApp</EditableText>
                 </a>
               </>
             )}

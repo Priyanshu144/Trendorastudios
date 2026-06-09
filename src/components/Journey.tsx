@@ -13,6 +13,11 @@ const stages = [
   { n: "05", t: "Success", d: "Premium pricing, inbound demand." },
 ];
 
+type WindowWithWebkitAudio = Window &
+  typeof globalThis & {
+    webkitAudioContext?: typeof AudioContext;
+  };
+
 function celebrate() {
   const fire = (particleRatio: number, opts: confetti.Options) =>
     confetti({
@@ -42,11 +47,21 @@ function JourneyHeader() {
         <EditableText id="journey.eyebrow">Client Transformation Journey</EditableText>
       </div>
       <h2 className="font-display text-[clamp(2rem,5vw,4.5rem)] leading-[1.05] tracking-tight">
-        <EditableText id="journey.title.a" as="span">Five stages of an </EditableText>
-        <em className="text-gradient-bronze"><EditableText id="journey.title.b" as="span">ascent</EditableText></em>.
+        <EditableText id="journey.title.a" as="span">
+          Five stages of an{" "}
+        </EditableText>
+        <em className="text-gradient-bronze">
+          <EditableText id="journey.title.b" as="span">
+            ascent
+          </EditableText>
+        </em>
+        .
       </h2>
       <p className="mt-6 max-w-xl text-lg text-muted-foreground">
-        <EditableText id="journey.subtitle" multiline>Every brand we partner with climbs the same staircase — from quiet beginnings to category authority.</EditableText>
+        <EditableText id="journey.subtitle" multiline>
+          Every brand we partner with climbs the same staircase — from quiet beginnings to category
+          authority.
+        </EditableText>
       </p>
     </motion.div>
   );
@@ -71,7 +86,10 @@ function JourneyMobile() {
           setFired(true);
           celebrate();
           try {
-            const ctx = new (window.AudioContext || (window as any).webkitAudioContext)();
+            const AudioContextClass =
+              window.AudioContext || (window as WindowWithWebkitAudio).webkitAudioContext;
+            if (!AudioContextClass) return;
+            const ctx = new AudioContextClass();
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
             osc.connect(gain);
@@ -81,7 +99,9 @@ function JourneyMobile() {
             gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.3);
             osc.start();
             osc.stop(ctx.currentTime + 0.3);
-          } catch {}
+          } catch {
+            // Celebration audio is optional and may be blocked by the browser.
+          }
         }
       },
       { threshold: 0.6 },
@@ -103,9 +123,20 @@ function JourneyMobile() {
             preserveAspectRatio="none"
             aria-hidden
           >
-            <line x1="4" y1="0" x2="4" y2="1000" stroke="oklch(0.62 0.115 55 / 0.15)" strokeWidth="2" strokeDasharray="4 6" />
+            <line
+              x1="4"
+              y1="0"
+              x2="4"
+              y2="1000"
+              stroke="oklch(0.62 0.115 55 / 0.15)"
+              strokeWidth="2"
+              strokeDasharray="4 6"
+            />
             <motion.line
-              x1="4" y1="0" x2="4" y2="1000"
+              x1="4"
+              y1="0"
+              x2="4"
+              y2="1000"
               stroke="url(#bronzeStroke)"
               strokeWidth="3"
               strokeLinecap="round"
@@ -149,7 +180,14 @@ function JourneyMobile() {
                 <motion.div
                   animate={
                     last && fired
-                      ? { scale: [1, 1.08, 1], boxShadow: ["0 0 0 0 rgba(0,0,0,0)", "0 0 0 12px oklch(0.62 0.115 55 / 0.25)", "0 0 0 0 rgba(0,0,0,0)"] }
+                      ? {
+                          scale: [1, 1.08, 1],
+                          boxShadow: [
+                            "0 0 0 0 rgba(0,0,0,0)",
+                            "0 0 0 12px oklch(0.62 0.115 55 / 0.25)",
+                            "0 0 0 0 rgba(0,0,0,0)",
+                          ],
+                        }
                       : {}
                   }
                   transition={last && fired ? { duration: 1.2, ease: "easeOut" } : {}}
@@ -165,8 +203,12 @@ function JourneyMobile() {
                   <div className="mt-3 font-display text-2xl leading-tight">
                     <EditableText id={`journey.${i}.t`}>{s.t}</EditableText>
                   </div>
-                  <div className={`mt-2 text-sm ${last ? "text-background/70" : "text-muted-foreground"}`}>
-                    <EditableText id={`journey.${i}.d`} multiline>{s.d}</EditableText>
+                  <div
+                    className={`mt-2 text-sm ${last ? "text-background/70" : "text-muted-foreground"}`}
+                  >
+                    <EditableText id={`journey.${i}.d`} multiline>
+                      {s.d}
+                    </EditableText>
                   </div>
 
                   {last && fired && (
@@ -217,8 +259,12 @@ function JourneyDesktop() {
                   <div className="mt-6 font-display text-2xl leading-tight md:text-3xl">
                     <EditableText id={`journey.${i}.t`}>{s.t}</EditableText>
                   </div>
-                  <div className={`mt-2 text-sm ${i === stages.length - 1 ? "text-background/70" : "text-muted-foreground"}`}>
-                    <EditableText id={`journey.${i}.d`} multiline>{s.d}</EditableText>
+                  <div
+                    className={`mt-2 text-sm ${i === stages.length - 1 ? "text-background/70" : "text-muted-foreground"}`}
+                  >
+                    <EditableText id={`journey.${i}.d`} multiline>
+                      {s.d}
+                    </EditableText>
                   </div>
 
                   <svg viewBox="0 0 100 30" className="mt-6 h-8 w-full">

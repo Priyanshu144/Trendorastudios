@@ -2,9 +2,10 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { enableAdminMode, disableAdminMode } from "@/lib/adminMode";
 import { isOwnerEmail } from "@/lib/authAccess";
+import type { User } from "@supabase/supabase-js";
 
 export function useAdmin() {
-  const [user, setUser] = useState<any>(null);
+  const [user, setUser] = useState<User | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
   const [loading, setLoading] = useState(true);
 
@@ -15,7 +16,11 @@ export function useAdmin() {
         disableAdminMode();
         return;
       }
-      const { data } = await supabase.from("admins").select("user_id").eq("user_id", uid).maybeSingle();
+      const { data } = await supabase
+        .from("admins")
+        .select("user_id")
+        .eq("user_id", uid)
+        .maybeSingle();
       const ok = !!data;
       setIsAdmin(ok);
       if (ok) enableAdminMode();
@@ -24,7 +29,9 @@ export function useAdmin() {
 
     supabase.auth.getSession().then(({ data }) => {
       setUser(data.session?.user ?? null);
-      check(data.session?.user?.id ?? null, data.session?.user?.email ?? null).finally(() => setLoading(false));
+      check(data.session?.user?.id ?? null, data.session?.user?.email ?? null).finally(() =>
+        setLoading(false),
+      );
     });
 
     const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => {

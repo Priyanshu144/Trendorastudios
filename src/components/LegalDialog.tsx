@@ -61,13 +61,7 @@ For anything not covered above, talk to us — most things can be solved with a 
 
 — Team Trendora Studios`;
 
-export function LegalDialog({
-  kind,
-  onClose,
-}: {
-  kind: LegalKind;
-  onClose: () => void;
-}) {
+export function LegalDialog({ kind, onClose }: { kind: LegalKind; onClose: () => void }) {
   const content = kind === "privacy" ? PRIVACY : kind === "terms" ? TERMS : "";
   const title = kind === "privacy" ? "Privacy Policy" : kind === "terms" ? "Terms of Service" : "";
 
@@ -93,8 +87,12 @@ export function LegalDialog({
           >
             <div className="flex items-center justify-between border-b border-foreground/10 px-6 py-5">
               <div>
-                <div className="text-[10px] uppercase tracking-[0.3em] text-accent"><EditableText id="legal.eyebrow">Legal</EditableText></div>
-                <h2 className="mt-1 font-display text-2xl tracking-tight"><EditableText id={`legal.${kind}.title`}>{title}</EditableText></h2>
+                <div className="text-[10px] uppercase tracking-[0.3em] text-accent">
+                  <EditableText id="legal.eyebrow">Legal</EditableText>
+                </div>
+                <h2 className="mt-1 font-display text-2xl tracking-tight">
+                  <EditableText id={`legal.${kind}.title`}>{title}</EditableText>
+                </h2>
               </div>
               <button
                 onClick={onClose}
@@ -106,7 +104,9 @@ export function LegalDialog({
             </div>
             <div className="overflow-y-auto px-6 py-6 sm:px-8">
               <pre className="whitespace-pre-wrap font-sans text-[13.5px] leading-relaxed text-foreground/80">
-                <EditableText id={`legal.${kind}.content`} multiline>{content}</EditableText>
+                <EditableText id={`legal.${kind}.content`} multiline>
+                  {content}
+                </EditableText>
               </pre>
             </div>
           </motion.div>

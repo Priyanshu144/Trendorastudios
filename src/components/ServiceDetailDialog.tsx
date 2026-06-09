@@ -61,7 +61,9 @@ export function ServiceDetailDialog({
                 <h2 className="font-display text-2xl leading-tight tracking-tight sm:text-3xl">
                   <EditableText id={`service.dialog.${key}.title`}>{detail.title}</EditableText>
                 </h2>
-                <p className="mt-1 text-sm text-accent"><EditableText id={`service.dialog.${key}.tagline`}>{detail.tagline}</EditableText></p>
+                <p className="mt-1 text-sm text-accent">
+                  <EditableText id={`service.dialog.${key}.tagline`}>{detail.tagline}</EditableText>
+                </p>
               </div>
             </div>
 
@@ -70,7 +72,11 @@ export function ServiceDetailDialog({
                 <h3 className="mb-2 text-[10px] uppercase tracking-[0.3em] text-foreground/50">
                   <EditableText id="service.dialog.what.heading">What it is</EditableText>
                 </h3>
-                <p className="text-base leading-relaxed text-foreground/80"><EditableText id={`service.dialog.${key}.what`} multiline>{detail.what}</EditableText></p>
+                <p className="text-base leading-relaxed text-foreground/80">
+                  <EditableText id={`service.dialog.${key}.what`} multiline>
+                    {detail.what}
+                  </EditableText>
+                </p>
               </div>
 
               <div>
@@ -112,7 +118,8 @@ export function ServiceDetailDialog({
                 }}
                 className="inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-3 text-sm text-background transition-all hover:bg-accent hover:shadow-glow"
               >
-                <EditableText id="service.dialog.cta.book">Book a strategy call</EditableText> <ArrowUpRight size={15} />
+                <EditableText id="service.dialog.cta.book">Book a strategy call</EditableText>{" "}
+                <ArrowUpRight size={15} />
               </button>
               <a
                 href="#portfolio"

@@ -64,16 +64,29 @@ export function Hero() {
             className="absolute h-1 w-1 rounded-full bg-accent/40"
             style={{ left: `${(i * 53) % 100}%`, top: `${(i * 37) % 100}%` }}
             animate={{ y: [0, -30, 0], opacity: [0.2, 0.7, 0.2] }}
-            transition={{ duration: 4 + (i % 5), repeat: Infinity, delay: i * 0.2, ease: "easeInOut" }}
+            transition={{
+              duration: 4 + (i % 5),
+              repeat: Infinity,
+              delay: i * 0.2,
+              ease: "easeInOut",
+            }}
           />
         ))}
       </div>
 
       {/* Background glow */}
-      <motion.div style={{ y: y2 }} className="absolute -right-40 top-20 h-[600px] w-[600px] rounded-full opacity-50" aria-hidden>
+      <motion.div
+        style={{ y: y2 }}
+        className="absolute -right-40 top-20 h-[600px] w-[600px] rounded-full opacity-50"
+        aria-hidden
+      >
         <div className="h-full w-full" style={{ background: "var(--gradient-glow)" }} />
       </motion.div>
-      <motion.div style={{ y: y1 }} className="absolute -left-40 bottom-0 h-[500px] w-[500px] rounded-full opacity-40" aria-hidden>
+      <motion.div
+        style={{ y: y1 }}
+        className="absolute -left-40 bottom-0 h-[500px] w-[500px] rounded-full opacity-40"
+        aria-hidden
+      >
         <div className="h-full w-full" style={{ background: "var(--gradient-glow)" }} />
       </motion.div>
 
@@ -104,9 +117,15 @@ export function Hero() {
             </EditableText>
             <span className="block">
               <em className="not-italic">
-                <EditableText id="hero.title.line2a" as="span">Into </EditableText>
+                <EditableText id="hero.title.line2a" as="span">
+                  Into{" "}
+                </EditableText>
               </em>
-              <EditableText id="hero.title.line2b" as="span" className="text-gradient-bronze italic">
+              <EditableText
+                id="hero.title.line2b"
+                as="span"
+                className="text-gradient-bronze italic"
+              >
                 Trends.
               </EditableText>
             </span>
@@ -119,7 +138,8 @@ export function Hero() {
             className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg md:text-xl"
           >
             <EditableText id="hero.subtitle" multiline>
-              We create cinematic content, modern branding, and social media systems that help businesses dominate attention online.
+              We create cinematic content, modern branding, and social media systems that help
+              businesses dominate attention online.
             </EditableText>
           </motion.p>
 
@@ -135,7 +155,10 @@ export function Hero() {
               className="group inline-flex items-center gap-3 rounded-full bg-foreground px-6 py-3.5 text-sm tracking-wide text-background shadow-elevated transition-all hover:scale-[1.02] hover:bg-accent hover:shadow-glow sm:px-7 sm:py-4"
             >
               <EditableText id="hero.cta.primary">Portfolio</EditableText>
-              <ArrowUpRight size={18} className="transition-transform duration-300 group-hover:rotate-45" />
+              <ArrowUpRight
+                size={18}
+                className="transition-transform duration-300 group-hover:rotate-45"
+              />
             </button>
             <button
               type="button"
@@ -162,10 +185,18 @@ export function Hero() {
               { id: "stat3.v", v: "9.4×", id2: "stat3.l", l: "Avg. growth" },
             ].map((s) => (
               <div key={s.id}>
-                <EditableText id={s.id} as="div" className="font-display text-2xl text-foreground sm:text-3xl md:text-4xl">
+                <EditableText
+                  id={s.id}
+                  as="div"
+                  className="font-display text-2xl text-foreground sm:text-3xl md:text-4xl"
+                >
                   {s.v}
                 </EditableText>
-                <EditableText id={s.id2} as="div" className="mt-1 text-[10px] uppercase tracking-widest text-muted-foreground sm:text-xs">
+                <EditableText
+                  id={s.id2}
+                  as="div"
+                  className="mt-1 text-[10px] uppercase tracking-widest text-muted-foreground sm:text-xs"
+                >
                   {s.l}
                 </EditableText>
               </div>
@@ -248,7 +279,9 @@ export function Hero() {
                     Now playing
                   </div>
                   <div className="mt-1 truncate font-display text-base text-foreground sm:text-lg">
-                    <EditableText id={`hero.slide.${idx}.caption`}>{SLIDES[idx].caption}</EditableText>
+                    <EditableText id={`hero.slide.${idx}.caption`}>
+                      {SLIDES[idx].caption}
+                    </EditableText>
                   </div>
                 </div>
                 <button

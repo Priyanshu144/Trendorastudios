@@ -21,9 +21,13 @@ export function About() {
               About the Studio
             </EditableText>
             <h2 className="break-words font-display text-[clamp(1.85rem,7vw,4.5rem)] leading-[1.05] tracking-tight">
-              <EditableText id="about.title.a" as="span">We engineer brand </EditableText>
+              <EditableText id="about.title.a" as="span">
+                We engineer brand{" "}
+              </EditableText>
               <em className="text-gradient-bronze">
-                <EditableText id="about.title.b" as="span">gravity</EditableText>
+                <EditableText id="about.title.b" as="span">
+                  gravity
+                </EditableText>
               </em>
               .
             </h2>
@@ -38,11 +42,24 @@ export function About() {
             transition={{ duration: 0.8, delay: 0.1 }}
             className="lg:col-span-5"
           >
-            <EditableText id="about.p1" as="p" multiline className="text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Trendora Studios is a cinematic creative agency for ambitious founders. We help brands grow from startup to industry-leading presence through storytelling, branding, and modern social systems.
+            <EditableText
+              id="about.p1"
+              as="p"
+              multiline
+              className="text-base leading-relaxed text-muted-foreground sm:text-lg"
+            >
+              Trendora Studios is a cinematic creative agency for ambitious founders. We help brands
+              grow from startup to industry-leading presence through storytelling, branding, and
+              modern social systems.
             </EditableText>
-            <EditableText id="about.p2" as="p" multiline className="mt-6 text-base leading-relaxed text-muted-foreground sm:text-lg">
-              We don't chase trends — we build them. Every frame, caption, and campaign is engineered to compound your authority.
+            <EditableText
+              id="about.p2"
+              as="p"
+              multiline
+              className="mt-6 text-base leading-relaxed text-muted-foreground sm:text-lg"
+            >
+              We don't chase trends — we build them. Every frame, caption, and campaign is
+              engineered to compound your authority.
             </EditableText>
           </motion.div>
 
@@ -65,10 +82,19 @@ export function About() {
                   className="group relative bg-card p-6 transition-colors hover:bg-cream sm:p-8"
                 >
                   <div className="font-display text-sm text-accent">{x.v}</div>
-                  <EditableText id={`about.card.${i}.t`} as="div" className="mt-4 font-display text-xl text-foreground sm:text-2xl">
+                  <EditableText
+                    id={`about.card.${i}.t`}
+                    as="div"
+                    className="mt-4 font-display text-xl text-foreground sm:text-2xl"
+                  >
                     {x.t}
                   </EditableText>
-                  <EditableText id={`about.card.${i}.d`} as="div" multiline className="mt-2 text-sm text-muted-foreground">
+                  <EditableText
+                    id={`about.card.${i}.d`}
+                    as="div"
+                    multiline
+                    className="mt-2 text-sm text-muted-foreground"
+                  >
                     {x.d}
                   </EditableText>
                 </div>

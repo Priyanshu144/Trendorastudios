@@ -1,3 +1,3 @@
 import { supabase } from "@/integrations/supabase/client";
 
-export const db = supabase as any;
+export const db = supabase;

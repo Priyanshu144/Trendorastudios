@@ -20,7 +20,9 @@ export function Loader() {
           className="fixed inset-0 z-[200] flex items-center justify-center bg-background"
         >
           <div className="flex flex-col items-center gap-6">
-            <div className="scale-150"><TrendoraLogo animated /></div>
+            <div className="scale-150">
+              <TrendoraLogo animated />
+            </div>
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}

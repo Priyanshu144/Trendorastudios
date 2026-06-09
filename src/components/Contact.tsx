@@ -1,6 +1,17 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Mail, MapPin, Instagram, Phone, MessageCircle, Facebook, Youtube, Linkedin, Heart } from "lucide-react";
+import {
+  ArrowUpRight,
+  Mail,
+  MapPin,
+  Instagram,
+  Phone,
+  MessageCircle,
+  Facebook,
+  Youtube,
+  Linkedin,
+  Heart,
+} from "lucide-react";
 import { TrendoraMark } from "./TrendoraLogo";
 import { LegalDialog, type LegalKind } from "./LegalDialog";
 import { openStrategyCall } from "@/lib/dialogBus";
@@ -54,11 +65,21 @@ export function Contact() {
             <span className="hidden h-px w-10 bg-accent sm:block" />
           </div>
           <h2 className="font-display text-[clamp(2.25rem,7vw,7rem)] leading-[0.95] tracking-tight">
-            <EditableText id="contact.title.a" as="span">Ready to </EditableText>
-            <em className="text-gradient-bronze"><EditableText id="contact.title.b" as="span">ascend</EditableText></em>?
+            <EditableText id="contact.title.a" as="span">
+              Ready to{" "}
+            </EditableText>
+            <em className="text-gradient-bronze">
+              <EditableText id="contact.title.b" as="span">
+                ascend
+              </EditableText>
+            </em>
+            ?
           </h2>
           <p className="mx-auto mt-6 max-w-xl text-base text-background/70 sm:text-lg">
-            <EditableText id="contact.subtitle" multiline>Book a private strategy call. We take on a limited number of brands each quarter — applications are reviewed personally by our founding team.</EditableText>
+            <EditableText id="contact.subtitle" multiline>
+              Book a private strategy call. We take on a limited number of brands each quarter —
+              applications are reviewed personally by our founding team.
+            </EditableText>
           </p>
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
@@ -68,7 +89,10 @@ export function Contact() {
               className="group inline-flex items-center gap-3 rounded-full bg-accent px-7 py-3.5 text-sm tracking-wide text-accent-foreground shadow-glow transition-all hover:scale-[1.02] hover:bg-background hover:text-foreground sm:px-8 sm:py-4"
             >
               <EditableText id="contact.cta.call">Book A Strategy Call</EditableText>
-              <ArrowUpRight size={18} className="transition-transform duration-300 group-hover:rotate-45" />
+              <ArrowUpRight
+                size={18}
+                className="transition-transform duration-300 group-hover:rotate-45"
+              />
             </button>
             <a
               href={WHATSAPP_URL}
@@ -76,7 +100,8 @@ export function Contact() {
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-full border border-background/25 px-6 py-3.5 text-sm tracking-wide text-background/85 transition-all hover:border-[#25D366] hover:text-[#25D366] sm:px-8 sm:py-4"
             >
-              <MessageCircle size={16} /> <EditableText id="contact.cta.whatsapp">WhatsApp</EditableText>
+              <MessageCircle size={16} />{" "}
+              <EditableText id="contact.cta.whatsapp">WhatsApp</EditableText>
             </a>
           </div>
         </motion.div>
@@ -91,9 +116,20 @@ export function Contact() {
         >
           {[
             { Icon: Mail, t: "Email", d: STUDIO_EMAIL, href: `mailto:${STUDIO_EMAIL}` },
-            { Icon: Phone, t: "Phone", d: STUDIO_PHONE, href: `tel:${STUDIO_PHONE.replace(/\s/g, "")}` },
+            {
+              Icon: Phone,
+              t: "Phone",
+              d: STUDIO_PHONE,
+              href: `tel:${STUDIO_PHONE.replace(/\s/g, "")}`,
+            },
             { Icon: MapPin, t: "Studio", d: STUDIO_ADDRESS, href: MAPS_URL, ext: true },
-            { Icon: Instagram, t: "Instagram", d: STUDIO_INSTAGRAM_HANDLE, href: STUDIO_INSTAGRAM_URL, ext: true },
+            {
+              Icon: Instagram,
+              t: "Instagram",
+              d: STUDIO_INSTAGRAM_HANDLE,
+              href: STUDIO_INSTAGRAM_URL,
+              ext: true,
+            },
           ].map(({ Icon, t, d, href, ext }, i) => (
             <a
               key={t}
@@ -103,8 +139,12 @@ export function Contact() {
               className="flex flex-col items-center gap-3 break-words bg-foreground p-6 text-center transition-colors hover:bg-foreground/80 sm:p-8"
             >
               <Icon size={18} className="text-accent" />
-              <div className="text-[10px] uppercase tracking-[0.3em] text-background/50"><EditableText id={`contact.card.${i}.title`}>{t}</EditableText></div>
-              <div className="text-xs text-background sm:text-sm"><EditableText id={`contact.card.${i}.detail`}>{d}</EditableText></div>
+              <div className="text-[10px] uppercase tracking-[0.3em] text-background/50">
+                <EditableText id={`contact.card.${i}.title`}>{t}</EditableText>
+              </div>
+              <div className="text-xs text-background sm:text-sm">
+                <EditableText id={`contact.card.${i}.detail`}>{d}</EditableText>
+              </div>
               {t === "Studio" && (
                 <div className="text-[10px] uppercase tracking-widest text-accent">
                   <EditableText id="contact.map.openSmall">Open in maps →</EditableText>
@@ -133,11 +173,16 @@ export function Contact() {
           />
           <div className="absolute inset-0 flex items-end justify-between bg-gradient-to-t from-foreground/80 via-transparent to-transparent p-5 opacity-90 transition-opacity group-hover:opacity-100">
             <div>
-               <div className="text-[10px] uppercase tracking-[0.3em] text-accent"><EditableText id="contact.map.eyebrow">Visit the studio</EditableText></div>
-               <div className="mt-1 text-sm text-background sm:text-base"><EditableText id="contact.map.address">{STUDIO_ADDRESS}</EditableText></div>
+              <div className="text-[10px] uppercase tracking-[0.3em] text-accent">
+                <EditableText id="contact.map.eyebrow">Visit the studio</EditableText>
+              </div>
+              <div className="mt-1 text-sm text-background sm:text-base">
+                <EditableText id="contact.map.address">{STUDIO_ADDRESS}</EditableText>
+              </div>
             </div>
             <span className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-xs text-accent-foreground transition-transform group-hover:scale-[1.04]">
-               <EditableText id="contact.map.cta">Open in Google Maps</EditableText> <ArrowUpRight size={14} />
+              <EditableText id="contact.map.cta">Open in Google Maps</EditableText>{" "}
+              <ArrowUpRight size={14} />
             </span>
           </div>
         </motion.a>
@@ -151,10 +196,13 @@ export function Contact() {
           className="mx-auto mt-16 max-w-3xl text-center"
         >
           <div className="flex items-center justify-center gap-2 text-[10px] uppercase tracking-[0.3em] text-accent sm:text-xs">
-             <Heart size={12} className="fill-accent text-accent" /> <EditableText id="contact.social.title">Follow us · Show your love</EditableText>
+            <Heart size={12} className="fill-accent text-accent" />{" "}
+            <EditableText id="contact.social.title">Follow us · Show your love</EditableText>
           </div>
           <p className="mt-3 text-sm text-background/70 sm:text-base">
-             <EditableText id="contact.social.subtitle" multiline>Visit our profiles for daily drops, behind-the-scenes, and reel premieres.</EditableText>
+            <EditableText id="contact.social.subtitle" multiline>
+              Visit our profiles for daily drops, behind-the-scenes, and reel premieres.
+            </EditableText>
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
             {socials.map(({ label, href, Icon, color }) => (
@@ -165,10 +213,12 @@ export function Contact() {
                 rel="noreferrer"
                 aria-label={label}
                 className="group inline-flex items-center gap-2 rounded-full border border-background/20 bg-background/5 px-4 py-2.5 text-xs text-background/80 backdrop-blur-sm transition-all hover:scale-[1.04] hover:border-background/40 hover:text-background sm:text-sm"
-                style={{ ['--social' as string]: color } as React.CSSProperties}
+                style={{ ["--social" as string]: color } as React.CSSProperties}
               >
                 <Icon size={16} className="transition-colors group-hover:text-[var(--social)]" />
-                 <span><EditableText id={`contact.social.${label}`}>{label}</EditableText></span>
+                <span>
+                  <EditableText id={`contact.social.${label}`}>{label}</EditableText>
+                </span>
               </a>
             ))}
           </div>
@@ -179,19 +229,31 @@ export function Contact() {
           <div className="flex items-center gap-3">
             <TrendoraMark size={28} animated={false} />
             <div className="text-xs text-background/60 sm:text-sm">
-               © {new Date().getFullYear()} <EditableText id="footer.copyright">Trendora Studios — Jaipur, India. All rights reserved.</EditableText>
+              © {new Date().getFullYear()}{" "}
+              <EditableText id="footer.copyright">
+                Trendora Studios — Jaipur, India. All rights reserved.
+              </EditableText>
             </div>
           </div>
           <div className="text-[10px] uppercase tracking-widest text-background/60 sm:text-xs">
-             <EditableText id="footer.founded.prefix">Founded by</EditableText>{" "}
-            <a href={FOUNDER_INSTAGRAM_URL} target="_blank" rel="noreferrer" className="text-background/90 hover:text-accent">
-               <EditableText id="footer.founder">{FOUNDER_NAME}</EditableText>
+            <EditableText id="footer.founded.prefix">Founded by</EditableText>{" "}
+            <a
+              href={FOUNDER_INSTAGRAM_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="text-background/90 hover:text-accent"
+            >
+              <EditableText id="footer.founder">{FOUNDER_NAME}</EditableText>
             </a>
           </div>
           <div className="flex items-center justify-center gap-6 text-[10px] uppercase tracking-widest text-background/50 sm:text-xs">
-             <button onClick={() => setLegal("privacy")} className="hover:text-accent"><EditableText id="footer.privacy">Privacy</EditableText></button>
+            <button onClick={() => setLegal("privacy")} className="hover:text-accent">
+              <EditableText id="footer.privacy">Privacy</EditableText>
+            </button>
             <span className="text-background/20">·</span>
-             <button onClick={() => setLegal("terms")} className="hover:text-accent"><EditableText id="footer.terms">Terms</EditableText></button>
+            <button onClick={() => setLegal("terms")} className="hover:text-accent">
+              <EditableText id="footer.terms">Terms</EditableText>
+            </button>
           </div>
         </div>
       </div>

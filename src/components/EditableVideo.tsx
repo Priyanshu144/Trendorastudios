@@ -3,6 +3,7 @@ import { Loader2, Upload, Video } from "lucide-react";
 import { useAdminMode } from "@/lib/adminMode";
 import { useSiteContent } from "@/lib/siteContent";
 import { supabase } from "@/integrations/supabase/client";
+import { getErrorMessage } from "@/lib/errors";
 
 type Props = {
   id: string;
@@ -30,8 +31,8 @@ export function EditableVideo({ id, className = "", poster, folder = "portfolio-
       if (error) throw error;
       const { data } = supabase.storage.from("site-assets").getPublicUrl(path);
       await set(id, data.publicUrl);
-    } catch (e: any) {
-      alert("Video upload failed: " + (e?.message || "unknown error"));
+    } catch (error: unknown) {
+      alert("Video upload failed: " + getErrorMessage(error, "unknown error"));
     } finally {
       setBusy(false);
     }
@@ -73,7 +74,13 @@ export function EditableVideo({ id, className = "", poster, folder = "portfolio-
             disabled={busy}
             className="absolute right-3 top-3 z-20 inline-flex items-center gap-2 rounded-full bg-foreground/85 px-3 py-2 text-xs text-background opacity-0 shadow-soft transition-all group-hover:opacity-100"
           >
-            {busy ? <Loader2 className="animate-spin" size={14} /> : url ? <Video size={14} /> : <Upload size={14} />}
+            {busy ? (
+              <Loader2 className="animate-spin" size={14} />
+            ) : url ? (
+              <Video size={14} />
+            ) : (
+              <Upload size={14} />
+            )}
             {busy ? "Uploading" : url ? "Replace video" : "Add video"}
           </button>
         </div>

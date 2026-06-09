@@ -98,16 +98,30 @@ export function TrendoraLogo({ animated = true }: { animated?: boolean }) {
   return (
     <div className="flex items-center gap-3">
       {customLogo ? (
-        <EditableImage id="brand.logo" folder="brand" fallbackSrc={customLogo} alt="Trendora Studios logo" className="h-10 w-10 overflow-hidden rounded-full bg-background" />
+        <EditableImage
+          id="brand.logo"
+          folder="brand"
+          fallbackSrc={customLogo}
+          alt="Trendora Studios logo"
+          className="h-10 w-10 overflow-hidden rounded-full bg-background"
+        />
       ) : (
         <div className="relative h-10 w-10">
           <TrendoraMark size={36} animated={animated} />
-          <EditableImage id="brand.logo" folder="brand" fallbackSrc="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="Upload logo" className="absolute inset-0" />
+          <EditableImage
+            id="brand.logo"
+            folder="brand"
+            fallbackSrc="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+            alt="Upload logo"
+            className="absolute inset-0"
+          />
         </div>
       )}
       <div className="flex flex-col leading-none">
         <span className="font-display text-lg tracking-wide text-foreground">Trendora</span>
-        <span className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Studios</span>
+        <span className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
+          Studios
+        </span>
       </div>
     </div>
   );

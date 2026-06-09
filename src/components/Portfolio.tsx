@@ -19,9 +19,20 @@ const projects = [
   { img: p5, title: "Northwood Studios", cat: "Production · Reel Series", year: "2025" },
 ];
 
-function ProjectCard({ p, i, onOpen }: { p: typeof projects[number]; i: number; onOpen: () => void }) {
+function ProjectCard({
+  p,
+  i,
+  onOpen,
+}: {
+  p: (typeof projects)[number];
+  i: number;
+  onOpen: () => void;
+}) {
   return (
-    <article onClick={onOpen} className="group snap-card relative h-[66vh] w-[82vw] shrink-0 cursor-pointer overflow-hidden rounded-3xl shadow-elevated sm:w-[58vw] md:h-[70vh] md:w-[55vw] lg:w-[42vw]">
+    <article
+      onClick={onOpen}
+      className="group snap-card relative h-[66vh] w-[82vw] shrink-0 cursor-pointer overflow-hidden rounded-3xl shadow-elevated sm:w-[58vw] md:h-[70vh] md:w-[55vw] lg:w-[42vw]"
+    >
       <EditableImage
         id={`portfolio.${i}.img`}
         folder="portfolio"
@@ -29,7 +40,11 @@ function ProjectCard({ p, i, onOpen }: { p: typeof projects[number]; i: number; 
         alt={p.title}
         className="absolute inset-0 transition-all duration-[1200ms] ease-out group-hover:scale-110"
       />
-      <EditableVideo id={`portfolio.${i}.video`} poster={p.img} className="absolute inset-0 opacity-0 transition-all duration-700 group-hover:opacity-100" />
+      <EditableVideo
+        id={`portfolio.${i}.video`}
+        poster={p.img}
+        className="absolute inset-0 opacity-0 transition-all duration-700 group-hover:opacity-100"
+      />
       <div className="pointer-events-none absolute inset-0 opacity-0 backdrop-blur-[2px] transition-opacity duration-700 group-hover:opacity-100" />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-foreground/90 via-foreground/30 to-transparent" />
       <div className="absolute left-5 top-5 font-display text-sm text-background/70 md:left-6 md:top-6">
@@ -46,7 +61,9 @@ function ProjectCard({ p, i, onOpen }: { p: typeof projects[number]; i: number; 
           <EditableText id={`portfolio.${i}.title`}>{p.title}</EditableText>
         </h3>
         <div className="mt-4 inline-flex items-center gap-2 text-sm text-background/80 transition-all group-hover:text-accent">
-          <span className="grid h-8 w-8 place-items-center rounded-full bg-background/15 backdrop-blur"><Play size={12} fill="currentColor" /></span>
+          <span className="grid h-8 w-8 place-items-center rounded-full bg-background/15 backdrop-blur">
+            <Play size={12} fill="currentColor" />
+          </span>
           <EditableText id={`portfolio.${i}.open`}>Play preview</EditableText>
           <span className="transition-transform group-hover:translate-x-1">→</span>
         </div>
@@ -84,8 +101,15 @@ function PortfolioHeader() {
             <EditableText id="portfolio.eyebrow">Selected Work</EditableText>
           </div>
           <h2 className="font-display text-[clamp(2rem,5vw,4.5rem)] leading-[1.05] tracking-tight">
-            <EditableText id="portfolio.title.a" as="span">A reel of </EditableText>
-            <em className="text-gradient-bronze"><EditableText id="portfolio.title.b" as="span">ascensions</EditableText></em>.
+            <EditableText id="portfolio.title.a" as="span">
+              A reel of{" "}
+            </EditableText>
+            <em className="text-gradient-bronze">
+              <EditableText id="portfolio.title.b" as="span">
+                ascensions
+              </EditableText>
+            </em>
+            .
           </h2>
         </div>
         <div className="hidden text-right md:block">
@@ -125,50 +149,56 @@ function PortfolioDesktop() {
 
   return (
     <section id="portfolio" className="relative bg-foreground py-16 text-background md:py-24">
-          <PortfolioHeader />
-          <div className="snap-row mt-12 flex gap-8 overflow-x-auto px-6 pb-10 md:px-16">
-              {projects.map((p, i) => (
-                <motion.article
-                  key={p.title}
-                  onClick={() => setSelected(i)}
-                  whileHover={{ scale: 1.02 }}
-                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                  className="group snap-card relative h-[70vh] w-[78vw] shrink-0 cursor-pointer overflow-hidden rounded-3xl shadow-elevated md:w-[55vw] lg:w-[42vw]"
-                  data-cursor="hover"
-                >
-                  <EditableImage
-                    id={`portfolio.${i}.img`}
-                    folder="portfolio"
-                    fallbackSrc={p.img}
-                    alt={p.title}
-                    className="absolute inset-0 transition-all duration-[1200ms] ease-out group-hover:scale-110"
-                  />
-                  <EditableVideo id={`portfolio.${i}.video`} poster={p.img} className="absolute inset-0 opacity-0 transition-all duration-700 group-hover:opacity-100" />
-                  <div className="pointer-events-none absolute inset-0 opacity-0 backdrop-blur-[2px] transition-opacity duration-700 group-hover:opacity-100" />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-foreground/90 via-foreground/30 to-transparent" />
-                  <div className="absolute left-6 top-6 font-display text-sm text-background/70">
-                    0{i + 1} / 0{projects.length}
-                  </div>
-                  <div className="absolute right-6 top-6 rounded-full border border-background/30 bg-background/10 px-3 py-1 text-[10px] uppercase tracking-widest text-background/80 backdrop-blur">
-                    <EditableText id={`portfolio.${i}.year`}>{p.year}</EditableText>
-                  </div>
-                  <div className="absolute inset-x-0 bottom-0 p-8">
-                    <div className="text-[11px] uppercase tracking-[0.25em] text-accent">
-                      <EditableText id={`portfolio.${i}.cat`}>{p.cat}</EditableText>
-                    </div>
-                    <h3 className="mt-3 font-display text-3xl leading-tight md:text-5xl">
-                      <EditableText id={`portfolio.${i}.title`}>{p.title}</EditableText>
-                    </h3>
-                    <div className="mt-5 inline-flex items-center gap-2 text-sm text-background/80 transition-all group-hover:text-accent">
-                      <span className="grid h-8 w-8 place-items-center rounded-full bg-background/15 backdrop-blur"><Play size={12} fill="currentColor" /></span>
-                      <EditableText id={`portfolio.${i}.open`}>Play preview</EditableText>
-                      <span className="transition-transform group-hover:translate-x-1">→</span>
-                    </div>
-                  </div>
-                </motion.article>
-              ))}
-              <EndCard />
-          </div>
+      <PortfolioHeader />
+      <div className="snap-row mt-12 flex gap-8 overflow-x-auto px-6 pb-10 md:px-16">
+        {projects.map((p, i) => (
+          <motion.article
+            key={p.title}
+            onClick={() => setSelected(i)}
+            whileHover={{ scale: 1.02 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="group snap-card relative h-[70vh] w-[78vw] shrink-0 cursor-pointer overflow-hidden rounded-3xl shadow-elevated md:w-[55vw] lg:w-[42vw]"
+            data-cursor="hover"
+          >
+            <EditableImage
+              id={`portfolio.${i}.img`}
+              folder="portfolio"
+              fallbackSrc={p.img}
+              alt={p.title}
+              className="absolute inset-0 transition-all duration-[1200ms] ease-out group-hover:scale-110"
+            />
+            <EditableVideo
+              id={`portfolio.${i}.video`}
+              poster={p.img}
+              className="absolute inset-0 opacity-0 transition-all duration-700 group-hover:opacity-100"
+            />
+            <div className="pointer-events-none absolute inset-0 opacity-0 backdrop-blur-[2px] transition-opacity duration-700 group-hover:opacity-100" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-foreground/90 via-foreground/30 to-transparent" />
+            <div className="absolute left-6 top-6 font-display text-sm text-background/70">
+              0{i + 1} / 0{projects.length}
+            </div>
+            <div className="absolute right-6 top-6 rounded-full border border-background/30 bg-background/10 px-3 py-1 text-[10px] uppercase tracking-widest text-background/80 backdrop-blur">
+              <EditableText id={`portfolio.${i}.year`}>{p.year}</EditableText>
+            </div>
+            <div className="absolute inset-x-0 bottom-0 p-8">
+              <div className="text-[11px] uppercase tracking-[0.25em] text-accent">
+                <EditableText id={`portfolio.${i}.cat`}>{p.cat}</EditableText>
+              </div>
+              <h3 className="mt-3 font-display text-3xl leading-tight md:text-5xl">
+                <EditableText id={`portfolio.${i}.title`}>{p.title}</EditableText>
+              </h3>
+              <div className="mt-5 inline-flex items-center gap-2 text-sm text-background/80 transition-all group-hover:text-accent">
+                <span className="grid h-8 w-8 place-items-center rounded-full bg-background/15 backdrop-blur">
+                  <Play size={12} fill="currentColor" />
+                </span>
+                <EditableText id={`portfolio.${i}.open`}>Play preview</EditableText>
+                <span className="transition-transform group-hover:translate-x-1">→</span>
+              </div>
+            </div>
+          </motion.article>
+        ))}
+        <EndCard />
+      </div>
       <PortfolioPreview selected={selected} onClose={() => setSelected(null)} />
     </section>
   );
@@ -179,14 +209,43 @@ function PortfolioPreview({ selected, onClose }: { selected: number | null; onCl
   return (
     <AnimatePresence>
       {p && selected !== null && (
-        <motion.div className="fixed inset-0 z-[130] flex items-center justify-center bg-foreground/80 p-4 backdrop-blur-xl" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-          <button onClick={onClose} className="absolute right-5 top-5 rounded-full bg-background p-3 text-foreground"><X size={18} /></button>
-          <motion.div initial={{ scale: 0.92, y: 30 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.96, y: 20 }} className="relative aspect-video w-full max-w-5xl overflow-hidden rounded-3xl shadow-elevated">
-            <EditableImage id={`portfolio.${selected}.img`} folder="portfolio" fallbackSrc={p.img} alt={p.title} className="absolute inset-0" />
-            <EditableVideo id={`portfolio.${selected}.video`} poster={p.img} className="absolute inset-0" />
+        <motion.div
+          className="fixed inset-0 z-[130] flex items-center justify-center bg-foreground/80 p-4 backdrop-blur-xl"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+        >
+          <button
+            onClick={onClose}
+            className="absolute right-5 top-5 rounded-full bg-background p-3 text-foreground"
+          >
+            <X size={18} />
+          </button>
+          <motion.div
+            initial={{ scale: 0.92, y: 30 }}
+            animate={{ scale: 1, y: 0 }}
+            exit={{ scale: 0.96, y: 20 }}
+            className="relative aspect-video w-full max-w-5xl overflow-hidden rounded-3xl shadow-elevated"
+          >
+            <EditableImage
+              id={`portfolio.${selected}.img`}
+              folder="portfolio"
+              fallbackSrc={p.img}
+              alt={p.title}
+              className="absolute inset-0"
+            />
+            <EditableVideo
+              id={`portfolio.${selected}.video`}
+              poster={p.img}
+              className="absolute inset-0"
+            />
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-foreground/90 to-transparent p-6 text-background">
-              <div className="text-xs uppercase tracking-[0.25em] text-accent"><EditableText id={`portfolio.${selected}.cat`}>{p.cat}</EditableText></div>
-              <h3 className="mt-2 font-display text-4xl"><EditableText id={`portfolio.${selected}.title`}>{p.title}</EditableText></h3>
+              <div className="text-xs uppercase tracking-[0.25em] text-accent">
+                <EditableText id={`portfolio.${selected}.cat`}>{p.cat}</EditableText>
+              </div>
+              <h3 className="mt-2 font-display text-4xl">
+                <EditableText id={`portfolio.${selected}.title`}>{p.title}</EditableText>
+              </h3>
             </div>
           </motion.div>
         </motion.div>

@@ -2,11 +2,31 @@ import { motion } from "framer-motion";
 import { EditableText } from "./EditableText";
 
 const steps = [
-  { n: "01", t: "Discovery", d: "We immerse in your brand, audience, and ambition. Audits, interviews, competitive teardowns." },
-  { n: "02", t: "Direction", d: "Positioning, narrative, and a cinematic visual world your team will defend." },
-  { n: "03", t: "Production", d: "Editorial shoots, films, identity systems, and content engineered to compound." },
-  { n: "04", t: "Distribution", d: "Channel-native rollout with measurement on attention, growth, and conversion." },
-  { n: "05", t: "Optimization", d: "Monthly cycles of refinement — turning learning into lasting authority." },
+  {
+    n: "01",
+    t: "Discovery",
+    d: "We immerse in your brand, audience, and ambition. Audits, interviews, competitive teardowns.",
+  },
+  {
+    n: "02",
+    t: "Direction",
+    d: "Positioning, narrative, and a cinematic visual world your team will defend.",
+  },
+  {
+    n: "03",
+    t: "Production",
+    d: "Editorial shoots, films, identity systems, and content engineered to compound.",
+  },
+  {
+    n: "04",
+    t: "Distribution",
+    d: "Channel-native rollout with measurement on attention, growth, and conversion.",
+  },
+  {
+    n: "05",
+    t: "Optimization",
+    d: "Monthly cycles of refinement — turning learning into lasting authority.",
+  },
 ];
 
 export function Process() {
@@ -26,12 +46,22 @@ export function Process() {
               <EditableText id="process.eyebrow">The Process</EditableText>
             </div>
             <h2 className="font-display text-[clamp(2rem,5vw,4.5rem)] leading-[1.05] tracking-tight">
-              <EditableText id="process.title.a" as="span">Five movements, one </EditableText>
-              <em className="text-gradient-bronze"><EditableText id="process.title.b" as="span">crescendo</EditableText></em>.
+              <EditableText id="process.title.a" as="span">
+                Five movements, one{" "}
+              </EditableText>
+              <em className="text-gradient-bronze">
+                <EditableText id="process.title.b" as="span">
+                  crescendo
+                </EditableText>
+              </em>
+              .
             </h2>
           </div>
           <p className="text-lg text-muted-foreground lg:col-span-5">
-            <EditableText id="process.subtitle" multiline>A repeatable system, never a templated one. Each engagement is sculpted to your brand's edge — but every step is intentional.</EditableText>
+            <EditableText id="process.subtitle" multiline>
+              A repeatable system, never a templated one. Each engagement is sculpted to your
+              brand's edge — but every step is intentional.
+            </EditableText>
           </p>
         </motion.div>
 
@@ -63,7 +93,9 @@ export function Process() {
               </div>
               <div className={i % 2 === 0 ? "md:pl-12" : "md:pr-12 md:text-right"}>
                 <p className="text-base leading-relaxed text-muted-foreground">
-                  <EditableText id={`process.step.${i}.d`} multiline>{s.d}</EditableText>
+                  <EditableText id={`process.step.${i}.d`} multiline>
+                    {s.d}
+                  </EditableText>
                 </p>
               </div>
             </motion.div>

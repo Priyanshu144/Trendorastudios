@@ -5,18 +5,10 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAdminMode } from "@/lib/adminMode";
 import { EditableText } from "./EditableText";
 import { EditableImage } from "./EditableImage";
+import type { Database } from "@/integrations/supabase/types";
 
-type Member = {
-  id: string;
-  slug: string;
-  name: string;
-  role: string;
-  description: string | null;
-  instagram: string | null;
-  email: string | null;
-  photo_url: string | null;
-  sort_order: number;
-};
+type Member = Database["public"]["Tables"]["team_members"]["Row"];
+type EditableMemberField = "name" | "role" | "description" | "instagram" | "email";
 
 export function Council() {
   const [members, setMembers] = useState<Member[]>([]);
@@ -27,15 +19,16 @@ export function Council() {
       .from("team_members")
       .select("*")
       .order("sort_order", { ascending: true })
-      .then(({ data }) => setMembers((data as Member[]) || []));
+      .then(({ data }) => setMembers(data || []));
   }, []);
 
-  const updateField = async (id: string, field: keyof Member, value: string) => {
+  const updateField = async (id: string, field: EditableMemberField, value: string) => {
     const current = members.find((m) => m.id === id);
     setMembers((prev) => prev.map((m) => (m.id === id ? { ...m, [field]: value } : m)));
-    await supabase.from("team_members").update({ [field]: value } as any).eq("id", id);
+    const update = { [field]: value } as Database["public"]["Tables"]["team_members"]["Update"];
+    await supabase.from("team_members").update(update).eq("id", id);
     if (field === "email" && value.trim() && current) {
-      await (supabase as any).from("team_access").upsert(
+      await supabase.from("team_access").upsert(
         {
           email: value.trim().toLowerCase(),
           full_name: current.name,
@@ -53,8 +46,10 @@ export function Council() {
 
   return (
     <section id="council" className="relative overflow-hidden bg-cream py-24 sm:py-32">
-      <div className="pointer-events-none absolute -top-32 right-0 h-[400px] w-[400px] rounded-full opacity-30"
-        style={{ background: "var(--gradient-glow)" }} />
+      <div
+        className="pointer-events-none absolute -top-32 right-0 h-[400px] w-[400px] rounded-full opacity-30"
+        style={{ background: "var(--gradient-glow)" }}
+      />
 
       <div className="relative mx-auto max-w-7xl px-6">
         <motion.div
@@ -145,8 +140,13 @@ export function Council() {
                     />
                   ) : (
                     m.instagram && (
-                      <a href={m.instagram} target="_blank" rel="noreferrer" aria-label="Instagram"
-                         className="transition-colors hover:text-accent">
+                      <a
+                        href={m.instagram}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label="Instagram"
+                        className="transition-colors hover:text-accent"
+                      >
                         <Instagram size={14} />
                       </a>
                     )
@@ -160,7 +160,11 @@ export function Council() {
                     />
                   ) : (
                     m.email && (
-                      <a href={`mailto:${m.email}`} aria-label="Email" className="transition-colors hover:text-accent">
+                      <a
+                        href={`mailto:${m.email}`}
+                        aria-label="Email"
+                        className="transition-colors hover:text-accent"
+                      >
                         <Mail size={14} />
                       </a>
                     )

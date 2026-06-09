@@ -147,11 +147,20 @@ export function Services() {
             <EditableText id="services.eyebrow">Services</EditableText>
           </div>
           <h2 className="font-display text-[clamp(2rem,5vw,4.5rem)] leading-[1.05] tracking-tight">
-            <EditableText id="services.title.a" as="span">A complete creative </EditableText>
-            <em className="text-gradient-bronze"><EditableText id="services.title.b" as="span">operating system</EditableText></em>.
+            <EditableText id="services.title.a" as="span">
+              A complete creative{" "}
+            </EditableText>
+            <em className="text-gradient-bronze">
+              <EditableText id="services.title.b" as="span">
+                operating system
+              </EditableText>
+            </em>
+            .
           </h2>
           <p className="mt-4 text-sm text-muted-foreground">
-            <EditableText id="services.subtitle" multiline>Tap any service to see what it is, how we deliver it, and recent work.</EditableText>
+            <EditableText id="services.subtitle" multiline>
+              Tap any service to see what it is, how we deliver it, and recent work.
+            </EditableText>
           </p>
         </motion.div>
 
@@ -183,7 +192,9 @@ export function Services() {
                     <EditableText id={`service.${i}.title`}>{s.title}</EditableText>
                   </h3>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                    <EditableText id={`service.${i}.desc`} multiline>{s.d}</EditableText>
+                    <EditableText id={`service.${i}.desc`} multiline>
+                      {s.d}
+                    </EditableText>
                   </p>
                   <div className="mt-6 flex items-center gap-2 text-xs uppercase tracking-widest text-accent opacity-70 transition-opacity duration-500 group-hover:opacity-100">
                     <EditableText id={`service.${i}.learn`}>Learn more →</EditableText>

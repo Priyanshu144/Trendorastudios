@@ -46,7 +46,9 @@ export function useLocalData<T>(key: string, initial: T): [T, (v: T) => void] {
     setData(v);
     try {
       localStorage.setItem(key, JSON.stringify(v));
-    } catch {}
+    } catch {
+      // Storage can be unavailable in private browsing or restricted embeds.
+    }
   };
   return [data, update];
 }
